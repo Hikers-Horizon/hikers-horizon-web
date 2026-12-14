@@ -4,7 +4,7 @@
  * Injects HTML, CSS, nav logic, auth status, mega menu, mobile drawer, and auto-loads global footer.
  */
 (function () {
-    const V = '16';
+    const V = '17';
 
     // ─── 0. Inject Brand Favicon & Apple Touch Icon Globally (All Subpages) ───
     if (!document.querySelector('link[rel="icon"]')) {
@@ -52,7 +52,7 @@
     if (!document.getElementById('global-footer-js')) {
         const footerScript = document.createElement('script');
         footerScript.id = 'global-footer-js';
-        footerScript.src = '/global-footer.js?v=3';
+        footerScript.src = '/global-footer.js?v=4';
         footerScript.defer = true;
         document.body ? document.body.appendChild(footerScript) : document.head.appendChild(footerScript);
     }
@@ -116,8 +116,8 @@
             }
 
             #logo {
-                width: 40px !important;
-                height: 40px !important;
+                width: 44px !important;
+                height: 44px !important;
                 border-radius: 50% !important;
                 object-fit: cover !important;
                 border: 1px solid rgba(212, 184, 122, 0.45) !important;
@@ -323,8 +323,8 @@
                 }
 
                 #logo {
-                    width: 32px !important;
-                    height: 32px !important;
+                    width: 34px !important;
+                    height: 34px !important;
                 }
 
                 .nav-menu {
@@ -358,8 +358,8 @@
                 }
 
                 #logo {
-                    width: 28px !important;
-                    height: 28px !important;
+                    width: 30px !important;
+                    height: 30px !important;
                 }
 
                 .auth-link {
@@ -452,7 +452,7 @@
     const headerHTML = `
     <div class="header-container">
         <a href="/" class="logo-link" aria-label="Hikers Horizon Home">
-            <img id="logo" src="/img/lo.png?v=20" alt="Hikers Horizon Logo" loading="eager">
+            <img id="logo" src="/img/lo-loop.webp?v=21" alt="Hikers Horizon Logo" loading="eager">
             <div class="logo-text-container">
                 <h1>HIKERS <span>HORIZON</span></h1>
                 <div class="tagline">Explore the Unexplored</div>

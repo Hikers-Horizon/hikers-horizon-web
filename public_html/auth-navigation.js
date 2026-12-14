@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         logoSection.innerHTML = `
-            <img id="logo" src="/img/lo.png?v=20" alt="Hikers Horizon Logo" loading="eager">
+            <img id="logo" src="/img/lo-loop.webp?v=21" alt="Hikers Horizon Logo" loading="eager">
             <div class="logo-text-container">
                 <h1>HIKERS <span style="color: var(--color-accent)">HORIZON</span></h1>
                 <div class="tagline">Explore the Unexplored</div>
@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="footer-top">
                 <div class="footer-col">
                     <a href="/" class="logo-link" style="margin-bottom:2rem">
-                        <img src="/img/lo.png?v=20" alt="Hikers Horizon" style="width:42px; height:42px; object-fit:cover; border-radius:50%">
+                        <img src="/img/lo-loop.webp?v=21" alt="Hikers Horizon" style="width:46px; height:46px; object-fit:cover; border-radius:50%">
                         <div class="logo-text-container">
                             <h1 style="font-size:1rem; color:#fff">HIKERS <span style="color:var(--color-accent)">HORIZON</span></h1>
                         </div>
