@@ -357,7 +357,7 @@ const BookingEngine = (() => {
         name: 'HIKERS HORIZON',
         description: config.trekName + ' — Trek Booking',
         order_id: orderData.orderId,
-        image: '/img/lo.png',
+        image: '/img/lo.png?v=20',
         prefill: {
           name: bookingData.fullName,
           email: userEmail,

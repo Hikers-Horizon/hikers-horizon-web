@@ -42,9 +42,10 @@ async function sendBookingConfirmation({
 
   const html = `
     <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #ffffff;">
-      <div style="background-color: #0f172a; color: #ffffff; padding: 24px; text-align: center;">
-        <h2 style="color: #fbbf24; margin: 0; font-size: 24px; letter-spacing: 1px;">Hikers Horizon</h2>
-        <p style="margin: 5px 0 0 0; font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px;">Explore The Unexplored</p>
+      <div style="background-color: #0b0d10; color: #ffffff; padding: 24px; text-align: center;">
+        <img src="https://hikershorizon.in/img/lo.png?v=20" alt="Hikers Horizon" width="64" height="64" style="display: block; margin: 0 auto 10px auto; border-radius: 50%;" />
+        <h2 style="color: #e2d8c3; margin: 0; font-size: 24px; letter-spacing: 2px; text-transform: uppercase;">Hikers Horizon</h2>
+        <p style="margin: 5px 0 0 0; font-size: 12px; color: #d4b87a; text-transform: uppercase; letter-spacing: 2.5px;">Explore The Unexplored</p>
       </div>
       <div style="padding: 24px;">
         <h3 style="color: #059669; margin-top: 0; font-size: 20px;">🎉 Booking Confirmed!</h3>

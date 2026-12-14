@@ -19,6 +19,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // 2. Add Favicon and Google Fonts essentials if missing
+    if (!document.querySelector('link[rel="icon"]')) {
+        const ico = document.createElement('link');
+        ico.rel = 'icon';
+        ico.type = 'image/png';
+        ico.href = '/img/lo.png?v=20';
+        document.head.appendChild(ico);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+        const apple = document.createElement('link');
+        apple.rel = 'apple-touch-icon';
+        apple.sizes = '180x180';
+        apple.href = '/apple-touch-icon.png?v=20';
+        document.head.appendChild(apple);
+    }
     if (!document.querySelector('link[href*="fonts.googleapis.com"]')) {
         const fontLink = document.createElement('link');
         fontLink.rel = 'stylesheet';
@@ -58,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         logoSection.innerHTML = `
-            <img id="logo" src="/img/lo.png" alt="Hikers Horizon Logo" loading="eager">
+            <img id="logo" src="/img/lo.png?v=20" alt="Hikers Horizon Logo" loading="eager">
             <div class="logo-text-container">
                 <h1>HIKERS <span style="color: var(--color-accent)">HORIZON</span></h1>
                 <div class="tagline">Explore the Unexplored</div>
@@ -192,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="footer-top">
                 <div class="footer-col">
                     <a href="/" class="logo-link" style="margin-bottom:2rem">
-                        <img src="/img/lo.png" alt="Hikers Horizon" style="width:40px; border-radius:50%">
+                        <img src="/img/lo.png?v=20" alt="Hikers Horizon" style="width:42px; height:42px; object-fit:cover; border-radius:50%">
                         <div class="logo-text-container">
                             <h1 style="font-size:1rem; color:#fff">HIKERS <span style="color:var(--color-accent)">HORIZON</span></h1>
                         </div>

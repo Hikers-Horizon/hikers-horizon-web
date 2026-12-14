@@ -4,7 +4,23 @@
  * Injects HTML, CSS, nav logic, auth status, mega menu, mobile drawer, and auto-loads global footer.
  */
 (function () {
-    const V = '15';
+    const V = '16';
+
+    // ─── 0. Inject Brand Favicon & Apple Touch Icon Globally (All Subpages) ───
+    if (!document.querySelector('link[rel="icon"]')) {
+        const ico = document.createElement('link');
+        ico.rel = 'icon';
+        ico.type = 'image/png';
+        ico.href = '/img/lo.png?v=20';
+        document.head.appendChild(ico);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+        const apple = document.createElement('link');
+        apple.rel = 'apple-touch-icon';
+        apple.sizes = '180x180';
+        apple.href = '/apple-touch-icon.png?v=20';
+        document.head.appendChild(apple);
+    }
 
     // ─── 1. Inject Global Header CSS ───
     if (!document.getElementById('gh-css')) {
@@ -36,7 +52,7 @@
     if (!document.getElementById('global-footer-js')) {
         const footerScript = document.createElement('script');
         footerScript.id = 'global-footer-js';
-        footerScript.src = '/global-footer.js?v=2';
+        footerScript.src = '/global-footer.js?v=3';
         footerScript.defer = true;
         document.body ? document.body.appendChild(footerScript) : document.head.appendChild(footerScript);
     }
@@ -103,8 +119,9 @@
                 width: 40px !important;
                 height: 40px !important;
                 border-radius: 50% !important;
-                border: 1px solid rgba(16, 185, 129, 0.35) !important;
-                box-shadow: 0 0 12px rgba(16, 185, 129, 0.25) !important;
+                object-fit: cover !important;
+                border: 1px solid rgba(212, 184, 122, 0.45) !important;
+                box-shadow: 0 0 14px rgba(212, 184, 122, 0.22) !important;
                 flex-shrink: 0 !important;
             }
 
@@ -435,7 +452,7 @@
     const headerHTML = `
     <div class="header-container">
         <a href="/" class="logo-link" aria-label="Hikers Horizon Home">
-            <img id="logo" src="/img/lo.png" alt="Hikers Horizon Logo" loading="eager">
+            <img id="logo" src="/img/lo.png?v=20" alt="Hikers Horizon Logo" loading="eager">
             <div class="logo-text-container">
                 <h1>HIKERS <span>HORIZON</span></h1>
                 <div class="tagline">Explore the Unexplored</div>

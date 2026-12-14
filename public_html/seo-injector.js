@@ -201,7 +201,8 @@
     addPageMeta('og:type', 'website', true);
     addPageMeta('og:url', fullUrl, true);
     addPageMeta('og:title', pageTitle, true);
-    addPageMeta('og:image', DOMAIN + '/img/lo.png', true);
+    addPageMeta('og:image', DOMAIN + '/img/logo-og.jpg?v=20', true);
+    addPageMeta('twitter:image', DOMAIN + '/img/logo-og.jpg?v=20', false);
     addPageMeta('twitter:card', 'summary_large_image', false);
     return; // Exit early since we don't have trek structured data
   }
@@ -247,7 +248,7 @@
       "@type": "Organization",
       "name": "Hikers Horizon",
       "url": DOMAIN,
-      "logo": DOMAIN + "/img/lo.png",
+      "logo": DOMAIN + "/img/lo.png?v=20",
       "telephone": "+91-9902653393"
     },
     "offers": {

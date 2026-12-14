@@ -390,8 +390,11 @@ app.post(['/verify-payment', '/api/verify-payment'], async (req, res) => {
 
             // Send CONFIRMATION EMAIL
             const emailHtml = paymentMode === 'full' ? `
-            <div style="font-family: sans-serif; padding: 20px; background: #0f172a; color: white; border-radius: 10px;">
-                <h2 style="color: #FFD700;">HIKERS HORIZON — BOOKING CONFIRMED</h2>
+            <div style="font-family: sans-serif; padding: 24px; background: #0b0d10; color: white; border-radius: 10px;">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <img src="https://hikershorizon.in/img/lo.png?v=20" alt="Hikers Horizon" width="64" height="64" style="border-radius: 50%; display: block; margin: 0 auto 10px auto;" />
+                    <h2 style="color: #e2d8c3; margin: 0; letter-spacing: 1.5px;">HIKERS HORIZON — BOOKING CONFIRMED</h2>
+                </div>
                 <p>Hi ${bookingData.fullName}, your booking for <b>${bookingData.trekName}</b> is successful! We have received your full payment.</p>
                 <p><b>Date:</b> ${new Date(bookingData.bookingDate).toDateString()}</p>
                 <p><b>Participants:</b> ${bookingData.participants}</p>
@@ -401,8 +404,11 @@ app.post(['/verify-payment', '/api/verify-payment'], async (req, res) => {
                 <hr style="border: 0; border-top: 1px solid #1e293b;">
                 <p style="font-size: 12px; color: #94a3b8;">Payment ID: ${razorpay_payment_id}</p>
             </div>` : `
-            <div style="font-family: sans-serif; padding: 20px; background: #0f172a; color: white; border-radius: 10px;">
-                <h2 style="color: #FFD700;">HIKERS HORIZON — BOOKING CONFIRMED (30% ADVANCE PAID)</h2>
+            <div style="font-family: sans-serif; padding: 24px; background: #0b0d10; color: white; border-radius: 10px;">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <img src="https://hikershorizon.in/img/lo.png?v=20" alt="Hikers Horizon" width="64" height="64" style="border-radius: 50%; display: block; margin: 0 auto 10px auto;" />
+                    <h2 style="color: #e2d8c3; margin: 0; letter-spacing: 1.5px;">HIKERS HORIZON — BOOKING CONFIRMED (30% ADVANCE PAID)</h2>
+                </div>
                 <p>Hi ${bookingData.fullName}, your booking for <b>${bookingData.trekName}</b> is successful with a 30% advance payment!</p>
                 <p><b>Date:</b> ${new Date(bookingData.bookingDate).toDateString()}</p>
                 <p><b>Participants:</b> ${bookingData.participants}</p>

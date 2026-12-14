@@ -3,7 +3,7 @@
  * Automatically renders a consistent, premium, responsive footer on all pages.
  */
 (function () {
-  const V = '2';
+  const V = '3';
 
   // ─── 1. Inject Global Footer CSS ───
   if (!document.getElementById('hh-footer-css')) {
@@ -22,7 +22,7 @@
       <!-- Brand & Community Column -->
       <div class="hh-footer-brand-col">
         <a href="/" class="hh-footer-logo-link" aria-label="Hikers Horizon Home">
-          <img src="/img/lo.png" alt="Hikers Horizon" class="hh-footer-logo-img" loading="lazy">
+          <img src="/img/lo.png?v=20" alt="Hikers Horizon" class="hh-footer-logo-img" loading="lazy">
           <div class="hh-footer-logo-text">
             <span class="hh-footer-logo-title">Hikers Horizon</span>
             <span class="hh-footer-logo-tagline">Explore the Unexplored</span>
