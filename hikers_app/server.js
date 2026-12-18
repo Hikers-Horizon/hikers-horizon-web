@@ -26,10 +26,17 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 // --- RAZORPAY SETUP ---
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID || 'rzp_live_TR5yp3DpMvYThs',
-  key_secret: process.env.RAZORPAY_KEY_SECRET || '9u4vmK5YU9ZhSPGopEXwEGIn',
-});
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_live_TR5yp3DpMvYThs';
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
+const razorpay = RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET
+  ? new Razorpay({
+      key_id: RAZORPAY_KEY_ID,
+      key_secret: RAZORPAY_KEY_SECRET,
+    })
+  : null;
+if (!razorpay) {
+  console.warn('⚠️ RAZORPAY_KEY_SECRET is missing from .env / environment; /create-order and /verify-payment require it.');
+}
 
 // --- DATABASE SETUP (MySQL) ---
 const pool = mysql.createPool({
@@ -324,6 +331,9 @@ app.get(['/admin/leads', '/api/admin/leads'], async (req, res) => {
 // 1. Create Razorpay Order (Optional 30% advance payment or full payment)
 app.post(['/create-order', '/api/create-order'], async (req, res) => {
     const { amount, paymentMode } = req.body;
+    if (!razorpay) {
+        return res.status(500).json({ message: 'Razorpay key_secret not configured in server .env' });
+    }
     try {
         // Calculate amount to pay online (100% or 30%)
         const chargeAmount = paymentMode === 'full' ? amount : Math.round(amount * 0.30);
@@ -336,7 +346,7 @@ app.post(['/create-order', '/api/create-order'], async (req, res) => {
         res.json({
             orderId: order.id,
             amount: order.amount,
-            razorpayKeyId: process.env.RAZORPAY_KEY_ID || 'rzp_live_TR5yp3DpMvYThs'
+            razorpayKeyId: RAZORPAY_KEY_ID
         });
     } catch (err) {
         console.error('[CREATE ORDER ERROR]', err);
@@ -346,12 +356,15 @@ app.post(['/create-order', '/api/create-order'], async (req, res) => {
 
 app.post(['/verify-payment', '/api/verify-payment'], async (req, res) => {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, bookingData } = req.body;
+    if (!RAZORPAY_KEY_SECRET) {
+        return res.status(500).json({ message: 'Razorpay key_secret not configured in server .env' });
+    }
     
     // Normalize email to lowercase
     const normalizedEmail = (bookingData?.userEmail || '').toLowerCase().trim();
 
     // Verify signature
-    const hmac = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET || '9u4vmK5YU9ZhSPGopEXwEGIn');
+    const hmac = crypto.createHmac('sha256', RAZORPAY_KEY_SECRET);
     hmac.update(razorpay_order_id + "|" + razorpay_payment_id);
     const generatedSignature = hmac.digest('hex');
 
